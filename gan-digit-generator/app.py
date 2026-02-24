@@ -31,18 +31,20 @@ def generate():
     image[image < 0.8] = 0.0
 
     # Optional: make digit brighter
-    image = np.power(image, 0.7)
+    image = np.power(image, 0.9)
 
     # Save clean image
-    plt.figure(figsize=(2, 2))
-    plt.imshow(image, cmap='gray')
+    # Save clean image (NO BLUR)
+    plt.figure(figsize=(1, 1), dpi=28)  # 28x28 pixels exactly
+    plt.imshow(image, cmap='gray', interpolation='nearest')
     plt.axis('off')
     plt.savefig(
         "static/generated.png",
+        dpi=28,
         bbox_inches='tight',
         pad_inches=0
     )
-    plt.close()
+    plt.close() 
 
     return render_template("index.html", image=True)
 
