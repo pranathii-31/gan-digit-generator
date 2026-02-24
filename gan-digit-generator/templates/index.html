@@ -31,21 +31,21 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 40px 20px 60px;
+            padding: 48px 20px 64px;
+            gap: 28px;
         }
 
         /* ── HEADING ──────────────────────────────── */
         .heading {
             text-align: center;
-            margin-bottom: 36px;
-            animation: down 0.55s 0.05s ease both;
+            animation: fadeDown 0.5s ease both;
         }
 
         h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(32px, 6vw, 50px);
+            font-size: clamp(28px, 4.5vw, 44px);
             font-weight: 700;
-            line-height: 1.05;
+            line-height: 1.08;
             letter-spacing: -0.02em;
         }
 
@@ -56,25 +56,25 @@
         }
 
         .tagline {
-            margin-top: 10px;
-            font-size: 14px;
+            margin-top: 7px;
+            font-size: 13px;
             color: var(--muted);
-            font-weight: 400;
+            letter-spacing: 0.02em;
         }
 
         /* ── CARD ─────────────────────────────────── */
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: 18px;
             width: 100%;
-            max-width: 440px;
+            max-width: 400px;
             overflow: hidden;
             box-shadow:
-                0 2px 4px rgba(0,0,0,0.04),
-                0 12px 40px rgba(0,0,0,0.08),
-                0 40px 80px rgba(0,0,0,0.04);
-            animation: up 0.6s 0.1s ease both;
+                0 1px 2px rgba(0,0,0,0.04),
+                0 8px 32px rgba(0,0,0,0.07),
+                0 32px 72px rgba(0,0,0,0.04);
+            animation: fadeUp 0.55s 0.1s ease both;
             position: relative;
         }
 
@@ -84,27 +84,26 @@
             top: 0; left: 0; right: 0;
             height: 3px;
             background: linear-gradient(90deg, var(--accent), #f0820f);
+            z-index: 1;
         }
 
         /* ── CANVAS ───────────────────────────────── */
         .canvas {
-            min-height: 300px;
+            min-height: 280px;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
             background: #faf8f5;
             border-bottom: 1px solid var(--border);
-            padding: 44px 32px;
+            padding: 36px 28px;
             position: relative;
-            overflow: hidden;
         }
 
         .canvas::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 50% 50%, rgba(212,80,10,0.05), transparent 65%);
+            background: radial-gradient(circle at 50% 50%, rgba(212,80,10,0.04), transparent 65%);
             pointer-events: none;
         }
 
@@ -113,166 +112,241 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             text-align: center;
-            position: relative;
             z-index: 1;
         }
 
         .empty-digit {
             font-family: 'Playfair Display', serif;
-            font-size: 96px;
+            font-size: 80px;
             font-style: italic;
             line-height: 1;
             color: var(--border);
-            letter-spacing: -0.05em;
             user-select: none;
         }
 
         .empty p {
             font-size: 13px;
             color: var(--muted);
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        /* ── IMAGE RESULT ─────────────────────────── */
+        /* ── RESULT STATE ─────────────────────────── */
         .result {
-            display: none;
+            display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 18px;
-            position: relative;
+            gap: 13px;
             z-index: 1;
+            animation: popIn 0.5s cubic-bezier(0.22,1,0.36,1) both;
         }
-
-        .result.visible { display: flex; animation: popIn 0.5s cubic-bezier(0.22,1,0.36,1) both; }
-        .result.visible ~ .empty { display: none; }
 
         .frame {
             position: relative;
             background: var(--dark);
-            border-radius: 12px;
-            padding: 18px;
+            border-radius: 11px;
+            padding: 13px;
             box-shadow:
-                0 0 0 1px rgba(255,255,255,0.06) inset,
-                0 16px 48px rgba(0,0,0,0.28),
-                0 4px 12px rgba(0,0,0,0.18);
+                0 0 0 1px rgba(255,255,255,0.05) inset,
+                0 12px 40px rgba(0,0,0,0.3);
         }
 
         .frame img {
             display: block;
-            width: 176px;
-            height: 176px;
+            width: 210px;
+            height: 210px;
             image-rendering: pixelated;
             border-radius: 5px;
         }
 
         .fresh-badge {
             position: absolute;
-            top: -9px; right: -9px;
+            top: -8px; right: -8px;
             background: var(--accent);
             color: #fff;
-            font-size: 9.5px;
+            font-size: 9px;
             font-weight: 500;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            padding: 3px 9px;
+            padding: 3px 8px;
             border-radius: 20px;
             box-shadow: 0 2px 8px rgba(212,80,10,0.4);
         }
 
         .result-meta {
-            font-size: 12px;
+            font-size: 11.5px;
             color: var(--muted);
-            letter-spacing: 0.04em;
+            letter-spacing: 0.03em;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-sm {
+            background: var(--surface);
+            color: var(--ink);
+            border: 1px solid var(--border);
+            padding: 7px 13px;
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: background 0.15s, border-color 0.15s, transform 0.12s;
+            white-space: nowrap;
+        }
+
+        .btn-sm:hover {
+            background: var(--accent2);
+            border-color: rgba(212,80,10,0.28);
+            transform: translateY(-1px);
         }
 
         /* ── CONTROLS ─────────────────────────────── */
         .controls {
-            padding: 24px 28px 26px;
+            padding: 18px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        .btn {
+        .seed-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .seed-label {
+            font-size: 12px;
+            color: var(--muted);
+            white-space: nowrap;
+            width: 36px;
+            flex-shrink: 0;
+        }
+
+        .seed-input {
+            flex: 1;
+            background: #faf8f5;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 13.5px;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            -moz-appearance: textfield;
+        }
+        .seed-input::-webkit-outer-spin-button,
+        .seed-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+        .seed-input::placeholder { color: var(--muted); font-size: 12.5px; }
+        .seed-input:focus {
+            border-color: rgba(212,80,10,0.4);
+            box-shadow: 0 0 0 3px rgba(212,80,10,0.08);
+        }
+
+        .btn-generate {
             width: 100%;
             background: var(--dark);
             color: #fff;
             border: none;
-            padding: 14px 24px;
+            padding: 13px 20px;
             font-family: 'Instrument Sans', sans-serif;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 500;
             border-radius: 10px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 9px;
-            letter-spacing: 0.01em;
+            gap: 8px;
             position: relative;
             overflow: hidden;
             transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
         }
 
-        .btn::after {
+        .btn-generate::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+            background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 55%);
             pointer-events: none;
         }
 
-        .btn:hover {
+        .btn-generate:hover {
             background: #2a2520;
             transform: translateY(-2px);
-            box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
         }
 
-        .btn:active { transform: translateY(0); box-shadow: none; }
+        .btn-generate:active { transform: translateY(0); box-shadow: none; }
 
         .btn-dice {
-            font-size: 18px;
+            font-size: 15px;
             line-height: 1;
             transition: transform 0.4s ease;
         }
-        .btn:hover .btn-dice { transform: rotate(20deg) scale(1.15); }
+        .btn-generate:hover .btn-dice { transform: rotate(22deg) scale(1.18); }
 
-        .btn.loading .btn-text,
-        .btn.loading .btn-dice { opacity: 0; }
-        .btn.loading::before {
+        .btn-generate.loading .btn-text,
+        .btn-generate.loading .btn-dice { opacity: 0; }
+        .btn-generate.loading::before {
             content: '';
-            width: 17px;
-            height: 17px;
+            width: 16px;
+            height: 16px;
             border: 2px solid rgba(255,255,255,0.25);
-            border-top-color: #fff;
+            border-top-color: white;
             border-radius: 50%;
             animation: spin 0.7s linear infinite;
             position: absolute;
         }
 
-        /* ── FOOTER ───────────────────────────────── */
-        .footer {
-            margin-top: 22px;
-            font-size: 12px;
-            color: var(--muted);
+        /* ── CARD FOOTER ──────────────────────────── */
+        .card-foot {
+            border-top: 1px solid var(--border);
+            padding: 9px 20px;
             text-align: center;
+        }
+
+        .count {
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        .count strong {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        /* ── PAGE FOOTER ──────────────────────────── */
+        .footer {
+            font-size: 11.5px;
+            color: var(--muted);
             letter-spacing: 0.04em;
-            animation: up 0.6s 0.25s ease both;
+            animation: fadeUp 0.55s 0.2s ease both;
         }
 
         /* ── ANIMATIONS ───────────────────────────── */
-        @keyframes down {
-            from { opacity: 0; transform: translateY(-14px); }
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-12px); }
             to   { opacity: 1; transform: translateY(0); }
         }
-        @keyframes up {
-            from { opacity: 0; transform: translateY(14px); }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
             to   { opacity: 1; transform: translateY(0); }
         }
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes popIn {
-            0%   { opacity: 0; transform: scale(0.82) rotate(-2deg); }
-            65%  { transform: scale(1.04) rotate(0.5deg); }
-            100% { opacity: 1; transform: scale(1) rotate(0); }
+            0%   { opacity: 0; transform: scale(0.85) rotate(-1.5deg); }
+            65%  { transform: scale(1.03) rotate(0.3deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
         }
     </style>
 </head>
@@ -285,34 +359,50 @@
 
     <div class="card">
 
+        <!-- IMAGE AREA -->
         <div class="canvas">
-
-            <div class="empty" id="empty">
-                <div class="empty-digit">?</div>
-                <p>Press generate to produce<br>a synthetic digit.</p>
-            </div>
-
             {% if image %}
-            <div class="result visible" id="result">
-            {% else %}
-            <div class="result" id="result">
-            {% endif %}
+            <div class="result">
                 <div class="frame">
-                    <span class="fresh-badge">Just generated</span>
-                    <img src="{{ url_for('static', filename='generated.png') }}" alt="Generated digit">
+                    <span class="fresh-badge">9 Samples</span>
+                    <img id="img"
+                         src="{{ url_for('static', filename='generated_clean.png') }}"
+                         alt="Generated 3×3 digit grid">
                 </div>
-                <div class="result-meta">28 × 28 · grayscale · one-of-a-kind</div>
+                <div class="result-meta">3 × 3 grid · 28 × 28 px · GAN output</div>
+                <div class="result-actions">
+                    <button class="btn-sm" type="button" onclick="toggleImage()">⇄ Raw / Clean</button>
+                    <a class="btn-sm" href="{{ url_for('static', filename='generated_clean.png') }}" download>↓ Download</a>
+                </div>
             </div>
-
+            {% else %}
+            <div class="empty">
+                <div class="empty-digit">?</div>
+                <p>Press Generate to produce<br>a 3 × 3 grid of synthetic digits.</p>
+            </div>
+            {% endif %}
         </div>
 
-        <div class="controls">
-            <form action="/generate" method="get" id="genForm">
-                <button type="submit" class="btn" id="genBtn">
-                    <span class="btn-dice">🎲</span>
-                    <span class="btn-text">Generate a digit</span>
-                </button>
-            </form>
+        <!-- FORM: seed + generate button -->
+        <form class="controls" action="/generate" method="get" id="genForm">
+            <div class="seed-row">
+                <label class="seed-label" for="seed">Seed</label>
+                <input class="seed-input"
+                       id="seed"
+                       type="number"
+                       name="seed"
+                       placeholder="Optional — leave blank for random"
+                       value="{{ seed_value }}">
+            </div>
+            <button class="btn-generate" type="submit" id="genBtn">
+                <span class="btn-dice">🎲</span>
+                <span class="btn-text">Generate</span>
+            </button>
+        </form>
+
+        <!-- COUNT -->
+        <div class="card-foot">
+            <span class="count">Total generations: <strong>{{ count }}</strong></span>
         </div>
 
     </div>
@@ -320,9 +410,17 @@
     <div class="footer">Generative Adversarial Network · MNIST Dataset</div>
 
     <script>
-        const form = document.getElementById('genForm');
-        const btn  = document.getElementById('genBtn');
-        form.addEventListener('submit', () => btn.classList.add('loading'));
+        let showingClean = true;
+        function toggleImage() {
+            showingClean = !showingClean;
+            document.getElementById('img').src = showingClean
+                ? '/static/generated_clean.png?t=' + Date.now()
+                : '/static/generated_raw.png?t=' + Date.now();
+        }
+
+        document.getElementById('genForm').addEventListener('submit', function () {
+            document.getElementById('genBtn').classList.add('loading');
+        });
     </script>
 
 </body>
