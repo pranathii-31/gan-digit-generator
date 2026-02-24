@@ -1,0 +1,15 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Model files
+generator.h5
+
+# Generated images
+static/generated.png
+
+# OS files
+.DS_Store
